@@ -1,5 +1,4 @@
 import random
-import time
 
 class Cell:
     def __init__(self, min, max):
@@ -10,13 +9,10 @@ class Cell:
     def __repr__(self):
         return repr(dict(min=self.min, max=self.max, pivot=self.pivot))
 
-    def is_final(self):
-        return self.min == self.max
-
     def left(self):
-        if self.min < self.max:
-            return Cell(self.min, self.pivot)
-        else:
+        try:
+            return Cell(self.min, self.pivot - 1)
+        except ValueError:
             return None
 
     def right(self):
@@ -37,15 +33,13 @@ class Cell:
 
 
 def loop(cell):
+    print(cell)
     for _next_cell in cell.next2():
         if _next_cell:
-            if _next_cell.is_final():
-                print(_next_cell.pivot, end=' ')
-            else:
-                loop(_next_cell)
+            loop(_next_cell)
 
 
-cell = Cell(1, 200)
+cell = Cell(1, 10_000_000)
 
 loop(cell)
 
