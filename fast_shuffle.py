@@ -1,33 +1,51 @@
+import random
+import time
 
-
-from winreg import REG_OPTION_VOLATILE
-
-
-class SampleGenerator:
+class Cell:
     def __init__(self, min, max):
-        assert(min < max)
         self.min = min
         self.max = max
-        self.delta = max - min
-        self.pivot = None
-        self.left = None
-        self.right = None
-    
-    def __iter__(self):
-        return self
+        self.pivot = random.randint(min, max)
 
-    def __next__(self):
-        if self.pivot == self.max:
-            raise StopIteration
-        if isinstance(self.pivot, int):
-            if self.left:
-                if self.right:
-                    return next(SampleGenerator(self.min, self.max))
+    def __repr__(self):
+        return repr(dict(min=self.min, max=self.max, pivot=self.pivot))
+
+    def is_final(self):
+        return self.min == self.max
+
+    def left(self):
+        if self.min < self.max:
+            return Cell(self.min, self.pivot)
+        else:
+            return None
+
+    def right(self):
+        try:
+            return Cell(self.pivot + 1, self.max)
+        except ValueError:
+            return None
+
+    def lr(self):
+        return self.left(), self.right()
+
+    def rl(self):
+        return self.right(), self.left()
+
+    def next2(self):
+        return self.lr() if random.randint(0, 1) else self.rl()
 
 
 
-if __name__ == '__main__':
-    sc = SampleGenerator(12, 16)
-    for x in sc:
-        print(x)
-    
+def loop(cell):
+    for _next_cell in cell.next2():
+        if _next_cell:
+            if _next_cell.is_final():
+                print(_next_cell.pivot, end=' ')
+            else:
+                loop(_next_cell)
+
+
+cell = Cell(1, 200)
+
+loop(cell)
+
