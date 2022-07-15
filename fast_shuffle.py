@@ -10,15 +10,15 @@ class Cell:
         return repr(dict(min=self.min, max=self.max, pivot=self.pivot))
 
     def left(self):
-        try:
+        if self.min < self.pivot:
             return Cell(self.min, self.pivot - 1)
-        except ValueError:
+        else:
             return None
 
     def right(self):
-        try:
+        if self.pivot < self.max:
             return Cell(self.pivot + 1, self.max)
-        except ValueError:
+        else:
             return None
 
     def lr(self):
@@ -40,13 +40,13 @@ def loop(cell):
     # counter += 1
     # if not counter % 100_000:
     #     print('{:,}'.format(counter), cell, line_cleaner, end="\r")
-    print(cell.pivot, end=' ')
+    print(cell.pivot)
     for _next_cell in cell.next2():
         if _next_cell:
             loop(_next_cell)
 
 
-cell = Cell(1, 36)
+cell = Cell(1, 200_000_000)
 
 loop(cell)
 
