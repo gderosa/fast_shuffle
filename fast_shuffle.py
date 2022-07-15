@@ -14,15 +14,16 @@ class SampleGenerator:
         self.right = None
     
     def __iter__(self):
-        self.pivot = self.min
         return self
 
     def __next__(self):
         if self.pivot == self.max:
             raise StopIteration
-        retval = self.pivot
-        self.pivot += 1
-        return retval
+        if isinstance(self.pivot, int):
+            if self.left:
+                if self.right:
+                    return next(SampleGenerator(self.min, self.max))
+
 
 
 if __name__ == '__main__':
