@@ -31,15 +31,22 @@ class Cell:
         return self.lr() if random.randint(0, 1) else self.rl()
 
 
+# counter = 0
+
 
 def loop(cell):
-    print(cell)
+    # line_cleaner = ' ' * 16
+    # global counter
+    # counter += 1
+    # if not counter % 100_000:
+    #     print('{:,}'.format(counter), cell, line_cleaner, end="\r")
+    print(cell.pivot, end=' ')
     for _next_cell in cell.next2():
         if _next_cell:
             loop(_next_cell)
 
 
-cell = Cell(1, 10_000_000)
+cell = Cell(1, 36)
 
 loop(cell)
 
