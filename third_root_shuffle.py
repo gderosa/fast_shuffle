@@ -67,6 +67,7 @@ if __name__ == '__main__':
     for value in g:
         print(value)
 
+    print('---')
     g = scrambled_range_generator(start, stop, step)
     it = iter(g)
     for value in it:
