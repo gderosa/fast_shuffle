@@ -1,10 +1,23 @@
 from math import ceil
 import random
 
+def _expand_range_args(*args):
+    start = 0
+    step = 1
+    if len(args) == 1:
+        stop = args[0]
+    if len(args) == 2:
+        start, stop = args
+    if len(args) == 3:
+        start, stop, step = args
+    # extra
+    range_size = ceil((stop - start) / step)
+    return start, stop, step, range_size
+
 # Lazily shuffle a range from 0 to MAX
 # For example, if MAX = 1 billion, it will use 1/1000 of the memory of directly
 # invoking l = list(range(1_000_000_000)); random.shuffle(l)
-def lazy_shuffle(MAX):
+def _scrambled_range_generator_single(MAX):
     # For example, if MAX = 999_999_997, then NN = 1_000_000 and N = 1_000
     N   = ceil(MAX**(1/3))
     NN  = N**2
@@ -23,11 +36,31 @@ def lazy_shuffle(MAX):
             yield value
 
 
+def scrambled_range_generator(*args):
+    start, stop, step, range_size = _expand_range_args(*args)
+    for value in _scrambled_range_generator_single(range_size):
+        yield start + value * step
+
 
 if __name__ == '__main__':
     import sys
 
-    g = lazy_shuffle(int(float(sys.argv[1])))
-    for x in g:
-        print(x)
+    args = list(map(lambda s: int(float(s)), sys.argv[1:]))
+    start, stop, step, range_size = _expand_range_args(*args)
+
+    g = scrambled_range_generator(*args)
+    it = iter(g)
+    for value in it:
+        print(value)
+
+    print('---')
+    g = scrambled_range_generator(*args)
+    for value in g:
+        print(value)
+
+    print('---')
+    g = scrambled_range_generator(*args)
+    it = iter(g)
+    for _ in range(range_size):
+        print(next(it))
 
