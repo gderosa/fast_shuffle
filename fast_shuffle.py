@@ -1,10 +1,11 @@
+import sys
 import random
 
 class Cell:
-    def __init__(self, min, max):
-        self.min = min
-        self.max = max
-        self.pivot = random.randint(min, max)
+    def __init__(self, _min, _max):
+        self.min = _min
+        self.max = _max
+        self.pivot = random.randint(_min, _max)
 
     def __repr__(self):
         return repr(dict(min=self.min, max=self.max, pivot=self.pivot))
@@ -40,13 +41,13 @@ def loop(cell):
     # counter += 1
     # if not counter % 100_000:
     #     print('{:,}'.format(counter), cell, line_cleaner, end="\r")
-    print(cell.pivot)
+    print(cell.pivot, end=' ')
     for _next_cell in cell.next2():
         if _next_cell:
             loop(_next_cell)
 
 
-cell = Cell(1, 200_000_000)
+cell = Cell(1, int(sys.argv[1]))
 
 loop(cell)
 
