@@ -41,7 +41,7 @@ def loop(cell):
     # counter += 1
     # if not counter % 100_000:
     #     print('{:,}'.format(counter), cell, line_cleaner, end="\r")
-    print(cell.pivot, end=' ')
+    print(cell.pivot)
     for _next_cell in cell.next2():
         if _next_cell:
             loop(_next_cell)
