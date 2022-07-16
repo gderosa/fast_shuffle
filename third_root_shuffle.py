@@ -1,10 +1,9 @@
-from cmath import sqrt
 from math import ceil
 import random
 
 # Lazily shuffle a range from 0 to MAX
 # For example, if MAX = 1 billion, it will use 1/1000 of the memory of directly
-# invoking l = list(range(1_000_000_000))
+# invoking l = list(range(1_000_000_000)); random.shuffle(l)
 def lazy_shuffle(MAX):
     # For example, if MAX = 999_999_997, then NN = 1_000_000 and N = 1_000
     N   = ceil(MAX**(1/3))
