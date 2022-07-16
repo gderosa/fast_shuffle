@@ -32,7 +32,7 @@ def _scrambled_range_generator_single(MAX):
             large_chunk += small_chunk
         random.shuffle(large_chunk)
         for value in large_chunk:
-            assert value < MAX
+            assert value < MAX  # replce with an "if" if you don't "trust" the above min(index+N, MAX) to keep things "within limit"
             yield value
 
 
