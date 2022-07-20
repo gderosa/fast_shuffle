@@ -44,6 +44,9 @@ if __name__ == '__main__':
 
     cell = Cell()
 
-    for value in cell.values_within(max):
-        print('0x%0*x' % (nhexdigits, value), '\t', '{:,}'.format(value))
+    try:
+        for value in cell.values_within(max):
+            print('0x%0*x' % (nhexdigits, value), '\t', '{:,}'.format(value))
+    except BrokenPipeError:
+        pass
 
