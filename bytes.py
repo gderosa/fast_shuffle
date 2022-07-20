@@ -3,7 +3,7 @@ from math import ceil, log2
 import random
 from dataclasses import dataclass
 
-NBITS = 1
+NBITS = 8
 BASE = 1 << NBITS
 
 @dataclass
