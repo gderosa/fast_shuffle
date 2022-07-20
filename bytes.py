@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 import random
+import sys
 
-BASE = 2
 
 @dataclass
 class Cell:
@@ -9,17 +9,14 @@ class Cell:
     generation: int = 0
 
     def generate(self):
-        order = list(range(BASE))
-        random.shuffle(order)
-        # print(order)
-        values = [ (next_digit * BASE**self.generation + self.value) for next_digit in order ]
-        # print(values)
+        order = [0, 1] if random.getrandbits(1) else [1, 0]
+        values = [ (next_digit * (1<<self.generation) + self.value) for next_digit in order ]
         return [ Cell(value, self.generation + 1) for value in values ]
     
 
 def recur(cell):
     for _cell in cell.generate():
-        if _cell.generation > 2:
+        if _cell.generation > int(sys.argv[1]) - 1:
             print(_cell.value)
         else:
             # print(_cell)
