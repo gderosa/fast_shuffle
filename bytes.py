@@ -13,7 +13,8 @@ class Cell:
     def generate(self):
         order = list(range(BASE))
         random.shuffle(order)
-        values = [ (next_digit << (NBITS * self.generation)) + self.value for next_digit in order ]
+        # values = [ (next_digit << (NBITS * self.generation)) + self.value for next_digit in order ]
+        values = [ next_digit + self.value * BASE for next_digit in order ]
         return [ Cell(value, self.generation + 1) for value in values ]
 
 
@@ -33,5 +34,5 @@ if __name__ == '__main__':
     cell = Cell()
 
     for value in generator(cell, ngenerations):
-        print(hex(value))
+        print(value)
 
