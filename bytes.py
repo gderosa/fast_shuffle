@@ -1,5 +1,5 @@
 import sys
-from math import ceil
+from math import ceil, log2
 import random
 from dataclasses import dataclass
 
@@ -26,16 +26,24 @@ class Cell:
                 for value in child_cell.values_at_generation(generation):
                     yield value
 
-
+    def values_within(self, max):  # TODO: a Generator class??
+        nbits_f = log2(max)
+        generation = ceil(nbits_f / NBITS)
+        for value in self.values_at_generation(generation):
+            if value < max:
+                yield value
 
 
 
 if __name__ == '__main__':
-    ngenerations = int(sys.argv[1])
-    nhexdigits = 2 * ceil(ngenerations * NBITS / 8)
+    max = int(sys.argv[1])
+
+    nbits_f = log2(max)
+    nbytes_f = nbits_f / 8
+    nhexdigits = ceil(nbytes_f) * 2
+
     cell = Cell()
 
-    for value in cell.values_at_generation(ngenerations):
-        #if value < 10**10:
+    for value in cell.values_within(max):
         print('0x%0*x' % (nhexdigits, value), '\t', '{:,}'.format(value))
 
