@@ -17,12 +17,13 @@ class Cell:
 def recur(cell):
     for _cell in cell.generate():
         if _cell.generation > int(sys.argv[1]) - 1:
-            print(_cell.value)
+            yield _cell.value
         else:
-            # print(_cell)
-            recur(_cell)
+            for value in recur(_cell):
+                yield value
 
 
 cell = Cell()
 
-recur(cell)
+for value in recur(cell):
+    print(value)
