@@ -2,6 +2,8 @@ from dataclasses import dataclass
 import random
 import sys
 
+NBITS = 8
+BASE = 1 << NBITS
 
 @dataclass
 class Cell:
@@ -9,21 +11,27 @@ class Cell:
     generation: int = 0
 
     def generate(self):
-        order = [0, 1] if random.getrandbits(1) else [1, 0]
-        values = [ (next_digit * (1<<self.generation) + self.value) for next_digit in order ]
+        order = list(range(BASE))
+        random.shuffle(order)
+        values = [ (next_digit << (NBITS * self.generation)) + self.value for next_digit in order ]
         return [ Cell(value, self.generation + 1) for value in values ]
-    
 
-def recur(cell):
-    for _cell in cell.generate():
-        if _cell.generation > int(sys.argv[1]) - 1:
-            yield _cell.value
-        else:
-            for value in recur(_cell):
+
+
+def generator(cell=Cell(), max_generations=0):
+    if cell.generation == max_generations:
+        yield cell.value
+    else:
+        for child_cell in cell.generate():
+            for value in generator(child_cell, max_generations):
                 yield value
 
 
-cell = Cell()
 
-for value in recur(cell):
-    print(value)
+if __name__ == '__main__':
+    ngenerations = int(sys.argv[1])
+    cell = Cell()
+
+    for value in generator(cell, ngenerations):
+        print(hex(value))
+
